@@ -1,0 +1,7 @@
+---
+description: TypeScript coding standards
+globs: **/*.ts
+alwaysApply: true
+---
+
+Use strict TypeScript. No any types.

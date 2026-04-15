@@ -1,0 +1,12 @@
+model = "gpt-4"
+
+[permissions]
+allow = ["Bash(git:*)", "Bash(npm:*)"]
+
+[agents.reviewer]
+description = "Code reviewer"
+model = "gpt-4"
+tools = ["Read", "Grep"]
+instructions = """
+Review code for quality.
+"""

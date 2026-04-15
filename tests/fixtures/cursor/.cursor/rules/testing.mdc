@@ -1,0 +1,7 @@
+---
+description: Testing guidelines
+globs: **/*.test.ts
+alwaysApply: false
+---
+
+Use vitest for all tests. Write descriptive test names.
