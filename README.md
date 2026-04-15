@@ -1,32 +1,32 @@
 <div align="center">
-  <h1>ai-coding-bridge</h1>
+  <h1>ai-coding-migrate</h1>
   <p><strong>Seamlessly migrate configurations between AI coding tools</strong></p>
   <p><em>One command to move your setup between Claude Code, Codex CLI, Gemini CLI, Cursor, Qwen Code, and more</em></p>
 
-  [![PyPI version](https://img.shields.io/pypi/v/ai-coding-bridge)](https://pypi.org/project/ai-coding-bridge/)
-  [![Python](https://img.shields.io/pypi/pyversions/ai-coding-bridge)](https://pypi.org/project/ai-coding-bridge/)
-  [![License: MIT](https://img.shields.io/github/license/androidZzT/ai-coding-bridge)](LICENSE)
-  [![GitHub stars](https://img.shields.io/github/stars/androidZzT/ai-coding-bridge)](https://github.com/androidZzT/ai-coding-bridge/stargazers)
+  [![PyPI version](https://img.shields.io/pypi/v/ai-coding-migrate)](https://pypi.org/project/ai-coding-migrate/)
+  [![Python](https://img.shields.io/pypi/pyversions/ai-coding-migrate)](https://pypi.org/project/ai-coding-migrate/)
+  [![License: MIT](https://img.shields.io/github/license/androidZzT/ai-coding-migrate)](LICENSE)
+  [![GitHub stars](https://img.shields.io/github/stars/androidZzT/ai-coding-migrate)](https://github.com/androidZzT/ai-coding-migrate/stargazers)
 
   [Quick Start](#quick-start) | [Supported Tools](#supported-tools) | [Usage](#usage) | [Architecture](#architecture) | [Contributing](#contributing) | [中文文档](README_CN.md)
 </div>
 
 ---
 
-## Why ai-coding-bridge?
+## Why ai-coding-migrate?
 
-Switching AI coding tools shouldn't mean rebuilding your configuration from scratch. Each tool has its own format for instructions, agents, skills, hooks, and rules. **ai-coding-bridge** converts between them automatically.
+Switching AI coding tools shouldn't mean rebuilding your configuration from scratch. Each tool has its own format for instructions, agents, skills, hooks, and rules. **ai-coding-migrate** converts between them automatically.
 
 ## Quick Start
 
 ```bash
-pip install ai-coding-bridge
+pip install ai-coding-migrate
 
 # Migrate Claude Code config to Codex CLI
-ai-coding-bridge migrate --from claude --to codex --project .
+ai-coding-migrate migrate --from claude --to codex --project .
 
 # Preview what would be created (dry run)
-ai-coding-bridge migrate --from claude --to codex --dry-run
+ai-coding-migrate migrate --from claude --to codex --dry-run
 ```
 
 ## Supported Tools
@@ -59,38 +59,38 @@ ai-coding-bridge migrate --from claude --to codex --dry-run
 
 ```bash
 # Basic migration
-ai-coding-bridge migrate --from claude --to codex --project .
+ai-coding-migrate migrate --from claude --to codex --project .
 
 # Specify a different output directory
-ai-coding-bridge migrate --from claude --to gemini --output ./migrated
+ai-coding-migrate migrate --from claude --to gemini --output ./migrated
 
 # Dry run: see what files would be created
-ai-coding-bridge migrate --from cursor --to codex --dry-run
+ai-coding-migrate migrate --from cursor --to codex --dry-run
 
 # Cross-tool migration
-ai-coding-bridge migrate --from codex --to gemini --project ./my-project
+ai-coding-migrate migrate --from codex --to gemini --project ./my-project
 
 # List all supported tools
-ai-coding-bridge list
+ai-coding-migrate list
 ```
 
 ### Common Migration Scenarios
 
 **Trying Codex CLI while keeping Claude Code setup:**
 ```bash
-ai-coding-bridge migrate --from claude --to codex --output ./codex-config
+ai-coding-migrate migrate --from claude --to codex --output ./codex-config
 ```
 
 **Moving a team from Cursor to Claude Code (manual step):**
 ```bash
 # Export Cursor rules to Codex format first
-ai-coding-bridge migrate --from cursor --to codex --project .
+ai-coding-migrate migrate --from cursor --to codex --project .
 ```
 
 **Syncing config across multiple tools:**
 ```bash
-ai-coding-bridge migrate --from claude --to codex --output .
-ai-coding-bridge migrate --from claude --to gemini --output .
+ai-coding-migrate migrate --from claude --to codex --output .
+ai-coding-migrate migrate --from claude --to gemini --output .
 ```
 
 ## Architecture
@@ -118,8 +118,8 @@ All data classes are **frozen** (immutable) — no mutation, safe to pass around
 
 ```bash
 # Clone and install
-git clone https://github.com/androidZzT/ai-coding-bridge.git
-cd ai-coding-bridge
+git clone https://github.com/androidZzT/ai-coding-migrate.git
+cd ai-coding-migrate
 pip install -e ".[dev]"
 
 # Run tests

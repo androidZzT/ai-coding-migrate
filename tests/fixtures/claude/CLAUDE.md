@@ -1,6 +1,6 @@
 # Test Project
 
-This is a test project for ai-coding-bridge.
+This is a test project for ai-coding-migrate.
 
 ## Rules
 

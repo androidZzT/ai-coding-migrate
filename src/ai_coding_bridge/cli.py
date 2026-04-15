@@ -1,4 +1,4 @@
-"""CLI entry point for ai-coding-bridge."""
+"""CLI entry point for ai-coding-migrate."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from ai_coding_bridge.writers import WRITERS
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ai-coding-bridge",
+        prog="ai-coding-migrate",
         description="Migrate AI coding tool configurations between tools.",
     )
     subparsers = parser.add_subparsers(dest="command")

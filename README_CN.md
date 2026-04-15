@@ -1,32 +1,32 @@
 <div align="center">
-  <h1>ai-coding-bridge</h1>
+  <h1>ai-coding-migrate</h1>
   <p><strong>AI 编程工具配置一键迁移</strong></p>
   <p><em>在 Claude Code / Codex CLI / Gemini CLI / Cursor / Qwen Code 之间无缝迁移配置</em></p>
 
-  [![PyPI version](https://img.shields.io/pypi/v/ai-coding-bridge)](https://pypi.org/project/ai-coding-bridge/)
-  [![Python](https://img.shields.io/pypi/pyversions/ai-coding-bridge)](https://pypi.org/project/ai-coding-bridge/)
-  [![License: MIT](https://img.shields.io/github/license/androidZzT/ai-coding-bridge)](LICENSE)
-  [![GitHub stars](https://img.shields.io/github/stars/androidZzT/ai-coding-bridge)](https://github.com/androidZzT/ai-coding-bridge/stargazers)
+  [![PyPI version](https://img.shields.io/pypi/v/ai-coding-migrate)](https://pypi.org/project/ai-coding-migrate/)
+  [![Python](https://img.shields.io/pypi/pyversions/ai-coding-migrate)](https://pypi.org/project/ai-coding-migrate/)
+  [![License: MIT](https://img.shields.io/github/license/androidZzT/ai-coding-migrate)](LICENSE)
+  [![GitHub stars](https://img.shields.io/github/stars/androidZzT/ai-coding-migrate)](https://github.com/androidZzT/ai-coding-migrate/stargazers)
 
   [快速开始](#快速开始) | [支持工具](#支持工具) | [用法](#用法) | [架构](#架构) | [English](README.md)
 </div>
 
 ---
 
-## 为什么需要 ai-coding-bridge？
+## 为什么需要 ai-coding-migrate？
 
-切换 AI 编程工具不应该意味着从头重建配置。每个工具都有自己的指令、Agent、Skill、Hook、Rule 格式。**ai-coding-bridge** 自动在它们之间转换。
+切换 AI 编程工具不应该意味着从头重建配置。每个工具都有自己的指令、Agent、Skill、Hook、Rule 格式。**ai-coding-migrate** 自动在它们之间转换。
 
 ## 快速开始
 
 ```bash
-pip install ai-coding-bridge
+pip install ai-coding-migrate
 
 # 将 Claude Code 配置迁移到 Codex CLI
-ai-coding-bridge migrate --from claude --to codex --project .
+ai-coding-migrate migrate --from claude --to codex --project .
 
 # 预览会创建哪些文件（不实际写入）
-ai-coding-bridge migrate --from claude --to codex --dry-run
+ai-coding-migrate migrate --from claude --to codex --dry-run
 ```
 
 ## 支持工具
@@ -59,33 +59,33 @@ ai-coding-bridge migrate --from claude --to codex --dry-run
 
 ```bash
 # 基本迁移
-ai-coding-bridge migrate --from claude --to codex --project .
+ai-coding-migrate migrate --from claude --to codex --project .
 
 # 指定输出目录
-ai-coding-bridge migrate --from claude --to gemini --output ./migrated
+ai-coding-migrate migrate --from claude --to gemini --output ./migrated
 
 # 预览模式
-ai-coding-bridge migrate --from cursor --to codex --dry-run
+ai-coding-migrate migrate --from cursor --to codex --dry-run
 
 # 跨工具迁移
-ai-coding-bridge migrate --from codex --to gemini --project ./my-project
+ai-coding-migrate migrate --from codex --to gemini --project ./my-project
 
 # 查看支持的工具
-ai-coding-bridge list
+ai-coding-migrate list
 ```
 
 ### 常见场景
 
 **试用 Codex CLI，保留 Claude Code 配置：**
 ```bash
-ai-coding-bridge migrate --from claude --to codex --output ./codex-config
+ai-coding-migrate migrate --from claude --to codex --output ./codex-config
 ```
 
 **同步配置到多个工具：**
 ```bash
-ai-coding-bridge migrate --from claude --to codex --output .
-ai-coding-bridge migrate --from claude --to gemini --output .
-ai-coding-bridge migrate --from claude --to cursor --output .
+ai-coding-migrate migrate --from claude --to codex --output .
+ai-coding-migrate migrate --from claude --to gemini --output .
+ai-coding-migrate migrate --from claude --to cursor --output .
 ```
 
 ## 架构
@@ -111,8 +111,8 @@ N 个工具只需 **2N 个适配器**（N 个 Reader + N 个 Writer），而非 
 ## 开发
 
 ```bash
-git clone https://github.com/androidZzT/ai-coding-bridge.git
-cd ai-coding-bridge
+git clone https://github.com/androidZzT/ai-coding-migrate.git
+cd ai-coding-migrate
 pip install -e ".[dev]"
 
 # 运行测试
