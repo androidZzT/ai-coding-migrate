@@ -20,8 +20,17 @@ Switching AI coding tools shouldn't mean rebuilding your configuration from scra
 ## Quick Start
 
 ```bash
-pip install ai-coding-migrate
+# Recommended: pipx (isolated environment)
+pipx install ai-coding-migrate
 
+# Or use uv
+uv tool install ai-coding-migrate
+
+# One-shot run (no install needed)
+uvx ai-coding-migrate migrate --from claude --to codex
+```
+
+```bash
 # Migrate Claude Code config to Codex CLI
 ai-coding-migrate migrate --from claude --to codex --project .
 

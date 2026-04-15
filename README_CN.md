@@ -20,8 +20,17 @@
 ## 快速开始
 
 ```bash
-pip install ai-coding-migrate
+# 推荐：pipx（隔离环境）
+pipx install ai-coding-migrate
 
+# 或用 uv
+uv tool install ai-coding-migrate
+
+# 一次性运行（不安装）
+uvx ai-coding-migrate migrate --from claude --to codex
+```
+
+```bash
 # 将 Claude Code 配置迁移到 Codex CLI
 ai-coding-migrate migrate --from claude --to codex --project .
 
