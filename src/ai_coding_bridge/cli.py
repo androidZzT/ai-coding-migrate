@@ -45,6 +45,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "--dry-run", action="store_true",
         help="Show what would be created without writing.",
     )
+    migrate.add_argument(
+        "--include-claude-memory",
+        action="store_true",
+        help=(
+            "When source is claude, also merge Claude memory files "
+            "(global/project-local/auto-memory) into migrated instructions."
+        ),
+    )
 
     # list
     subparsers.add_parser(
@@ -68,6 +76,7 @@ def _cmd_migrate(args: argparse.Namespace) -> int:
         target=args.target,
         project_path=project_path,
         output_path=output_path,
+        include_claude_memory=args.include_claude_memory,
     )
 
     if args.dry_run:

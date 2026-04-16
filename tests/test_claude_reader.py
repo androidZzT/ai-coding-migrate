@@ -67,3 +67,19 @@ def test_empty_project(tmp_path):
     assert config.agents == ()
     assert config.skills == ()
     assert config.hooks == ()
+
+
+def test_strip_default_claude_header(tmp_path):
+    (tmp_path / "CLAUDE.md").write_text(
+        "# CLAUDE.md\n\n"
+        "This file provides guidance to Claude Code (claude.ai/code) "
+        "when working with code in this repository.\n\n"
+        "## Project Rules\n\n"
+        "- Keep changes minimal\n",
+        encoding="utf-8",
+    )
+    reader = ClaudeReader(tmp_path)
+    config = reader.read()
+    assert config.instructions.startswith("## Project Rules")
+    assert "# CLAUDE.md" not in config.instructions
+    assert "This file provides guidance to Claude Code" not in config.instructions

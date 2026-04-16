@@ -79,9 +79,22 @@ ai-coding-migrate migrate --from cursor --to codex --dry-run
 # 跨工具迁移
 ai-coding-migrate migrate --from codex --to gemini --project ./my-project
 
+# 从 Claude 迁移时，附带 Claude 记忆文件
+ai-coding-migrate migrate --from claude --to gemini --include-claude-memory
+
 # 查看支持的工具
 ai-coding-migrate list
 ```
+
+### Claude 记忆迁移（可选）
+
+当 `--from claude` 时，可增加 `--include-claude-memory`，把 Claude 的记忆内容
+追加到目标平台的指令文件中。
+
+包含来源：
+- `~/.claude/CLAUDE.md`（全局记忆）
+- `<project>/CLAUDE.local.md`（项目本地记忆）
+- `~/.claude/projects/<encoded-project-path>/memory/*.md`（自动记忆）
 
 ### 常见场景
 

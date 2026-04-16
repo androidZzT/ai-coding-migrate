@@ -9,6 +9,7 @@ Reads:
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
@@ -16,6 +17,13 @@ from typing import Any
 from ai_coding_bridge.ir import AgentDef, HookDef, ProjectConfig, SkillDef
 from ai_coding_bridge.readers.base import BaseReader
 from ai_coding_bridge.utils import parse_frontmatter, read_json, read_text
+
+
+_CLAUDE_TEMPLATE_HEADER_RE = re.compile(
+    r"\A(?:\ufeff)?#\s*CLAUDE\.md\s*\n+"
+    r"This file provides guidance to Claude Code "
+    r"\(claude\.ai/code\) when working with code in this repository\.\s*\n*"
+)
 
 
 class ClaudeReader(BaseReader):
@@ -43,7 +51,8 @@ class ClaudeReader(BaseReader):
         )
 
     def _read_instructions(self) -> str:
-        return read_text(self.project_path / "CLAUDE.md")
+        content = read_text(self.project_path / "CLAUDE.md")
+        return _strip_template_header(content)
 
     def _read_agents(self) -> list[AgentDef]:
         agents_dir = self.project_path / ".claude" / "agents"
@@ -130,3 +139,9 @@ class ClaudeReader(BaseReader):
             k: v for k, v in settings.items()
             if k != "hooks"
         }
+
+
+def _strip_template_header(content: str) -> str:
+    """Remove Claude's default boilerplate header from CLAUDE.md."""
+    cleaned = _CLAUDE_TEMPLATE_HEADER_RE.sub("", content, count=1)
+    return cleaned.lstrip("\n")

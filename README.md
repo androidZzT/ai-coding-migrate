@@ -79,9 +79,22 @@ ai-coding-migrate migrate --from cursor --to codex --dry-run
 # Cross-tool migration
 ai-coding-migrate migrate --from codex --to gemini --project ./my-project
 
+# Include Claude memory files when migrating from Claude
+ai-coding-migrate migrate --from claude --to gemini --include-claude-memory
+
 # List all supported tools
 ai-coding-migrate list
 ```
+
+### Claude Memory Migration (Optional)
+
+When using `--from claude`, you can pass `--include-claude-memory` to append
+Claude memory content into the target instruction file.
+
+Included sources:
+- `~/.claude/CLAUDE.md` (global memory)
+- `<project>/CLAUDE.local.md` (project-local memory)
+- `~/.claude/projects/<encoded-project-path>/memory/*.md` (auto memory)
 
 ### Common Migration Scenarios
 
